@@ -1,0 +1,27 @@
+/* Design Tokens — references CSS custom properties only, no hex values */
+
+:root {
+    /* Backgrounds */
+    --bg-base: var(--theme-bg-base);
+    --bg-glass: var(--theme-bg-glass);
+    --bg-glass-hover: var(--theme-bg-glass-hover);
+    --border-glass: var(--theme-border-glass);
+
+    /* Accents */
+    --accent-primary: var(--theme-accent-primary);
+    --accent-secondary: var(--theme-accent-secondary);
+    --accent-danger: var(--theme-accent-danger);
+    --accent-success: var(--theme-accent-success);
+
+    /* Text */
+    --text-primary: var(--theme-text-primary);
+    --text-muted: var(--theme-text-muted);
+
+    /* Effects */
+    --shadow-glass: var(--theme-shadow-glass);
+    --blur-glass: var(--theme-blur-glass);
+
+    /* Radii */
+    --radius-card: var(--theme-radius-card);
+    --radius-btn: var(--theme-radius-btn);
+}
