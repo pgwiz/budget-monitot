@@ -365,20 +365,22 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
+const UNSAFE_URL_SCHEMES = ["javascript:", "data:", "vbscript:"];
+
 function sanitizeHtml(html) {
-  const template = document.createElement("template");
-  template.innerHTML = html;
-  template.content.querySelectorAll("script, iframe, object, embed").forEach((node) => node.remove());
-  template.content.querySelectorAll("*").forEach((node) => {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, "text/html");
+  doc.querySelectorAll("script, iframe, object, embed").forEach((node) => node.remove());
+  doc.querySelectorAll("*").forEach((node) => {
     [...node.attributes].forEach((attribute) => {
       const name = attribute.name.toLowerCase();
       const value = attribute.value.trim().toLowerCase();
-      if (name.startsWith("on") || value.startsWith("javascript:")) {
+      if (name.startsWith("on") || UNSAFE_URL_SCHEMES.some((scheme) => value.startsWith(scheme))) {
         node.removeAttribute(attribute.name);
       }
     });
   });
-  return template.innerHTML;
+  return doc.body.innerHTML;
 }
 
 function todayOffset(days) {
@@ -466,7 +468,18 @@ function renderPreview() {
   const tokens = getTemplateTokens();
   const html = renderTemplate(state.customHtml || defaultHtml, tokens);
   const css = renderTemplate(state.customCss || defaultCss, tokens);
-  byId("pdfDocument").innerHTML = `<style>${css}</style>${sanitizeHtml(html)}`;
+  const container = byId("pdfDocument");
+  const sanitizedHtml = sanitizeHtml(html);
+
+  // Build the document using separate DOM nodes to avoid XSS from raw innerHTML assignment
+  container.innerHTML = "";
+  const styleEl = document.createElement("style");
+  styleEl.textContent = css;
+  container.appendChild(styleEl);
+
+  const contentWrapper = document.createElement("div");
+  contentWrapper.innerHTML = sanitizedHtml;
+  container.appendChild(contentWrapper);
 
   const title = byId("documentTitle").value || "Document";
   byId("documentStatus").textContent = `${title} ready`;
