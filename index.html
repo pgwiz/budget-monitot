@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocForge PDF Studio</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link rel="stylesheet" href="styles.css" />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+      integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="#top" aria-label="DocForge PDF Studio home">
+          <span class="brand-mark">DF</span>
+          <span>
+            <strong>DocForge</strong>
+            <small>PDF Studio</small>
+          </span>
+        </a>
+
+        <nav class="mode-switcher" aria-label="Editor mode">
+          <button class="mode-btn active" type="button" data-mode="simple">Simple Builder</button>
+          <button class="mode-btn" type="button" data-mode="advanced">Advanced Editor</button>
+        </nav>
+
+        <section class="panel quick-actions" aria-labelledby="quick-actions-title">
+          <h2 id="quick-actions-title">Actions</h2>
+          <button class="primary-action" id="downloadPdf" type="button">Generate PDF</button>
+          <button id="printDoc" type="button">Print</button>
+          <button id="resetTemplate" type="button">Reset Template</button>
+        </section>
+
+        <section class="panel" aria-labelledby="template-title">
+          <h2 id="template-title">Document Type</h2>
+          <label>
+            Template
+            <select id="documentType">
+              <option value="invoice">Invoice</option>
+              <option value="utility">Utility Bill</option>
+              <option value="receipt">Receipt</option>
+              <option value="quote">Quote</option>
+            </select>
+          </label>
+          <label>
+            Accent Color
+            <input id="accentColor" type="color" value="#2563eb" />
+          </label>
+          <label>
+            Currency
+            <select id="currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="KSh">KES (KSh)</option>
+              <option value="₦">NGN (₦)</option>
+              <option value="R">ZAR (R)</option>
+              <option value="₹">INR (₹)</option>
+            </select>
+          </label>
+        </section>
+      </aside>
+
+      <main class="workspace" id="top">
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Advanced HTML + JavaScript PDF generator</p>
+            <h1>Create bills, invoices, receipts, and quotes in your browser.</h1>
+            <p>
+              Add your logo, company details, country address, line items, and tax rules.
+              Switch to advanced mode to alter the live HTML body and CSS before exporting.
+            </p>
+          </div>
+          <div class="hero-card">
+            <span>Live Preview</span>
+            <strong id="documentStatus">Invoice ready</strong>
+          </div>
+        </section>
+
+        <section class="layout-grid">
+          <form class="builder-panel" id="documentForm">
+            <div class="simple-view" data-view="simple">
+              <section class="form-card">
+                <div class="section-heading">
+                  <span>01</span>
+                  <div>
+                    <h2>Company Identity</h2>
+                    <p>Logo, name, country, and address shown on the document.</p>
+                  </div>
+                </div>
+                <div class="field-grid two">
+                  <label>
+                    Company Name
+                    <input id="companyName" type="text" value="Acme Energy & Services" />
+                  </label>
+                  <label>
+                    Country
+                    <input id="country" type="text" value="Kenya" />
+                  </label>
+                  <label>
+                    Email
+                    <input id="companyEmail" type="email" value="billing@acme.example" />
+                  </label>
+                  <label>
+                    Phone
+                    <input id="companyPhone" type="text" value="+254 700 000 000" />
+                  </label>
+                </div>
+                <label>
+                  Company Address
+                  <textarea id="companyAddress" rows="3">14 Riverside Drive
+Nairobi, 00100</textarea>
+                </label>
+                <label class="file-drop">
+                  <input id="logoUpload" type="file" accept="image/*" />
+                  <span>Upload company logo</span>
+                  <small>PNG, JPG, or SVG. It appears instantly in the preview.</small>
+                </label>
+              </section>
+
+              <section class="form-card">
+                <div class="section-heading">
+                  <span>02</span>
+                  <div>
+                    <h2>Document Details</h2>
+                    <p>Set the recipient, dates, billing period, and reference numbers.</p>
+                  </div>
+                </div>
+                <div class="field-grid two">
+                  <label>
+                    Document Title
+                    <input id="documentTitle" type="text" value="Invoice" />
+                  </label>
+                  <label>
+                    Document Number
+                    <input id="documentNumber" type="text" value="INV-2026-001" />
+                  </label>
+                  <label>
+                    Issue Date
+                    <input id="issueDate" type="date" />
+                  </label>
+                  <label>
+                    Due Date
+                    <input id="dueDate" type="date" />
+                  </label>
+                  <label>
+                    Billing Period
+                    <input id="billingPeriod" type="text" value="April 2026" />
+                  </label>
+                  <label>
+                    Account / Meter Number
+                    <input id="accountNumber" type="text" value="AC-74820" />
+                  </label>
+                </div>
+                <div class="field-grid two">
+                  <label>
+                    Bill To / Customer
+                    <input id="clientName" type="text" value="Bright Homes Ltd." />
+                  </label>
+                  <label>
+                    Customer Email
+                    <input id="clientEmail" type="email" value="accounts@brighthomes.example" />
+                  </label>
+                </div>
+                <label>
+                  Customer Address
+                  <textarea id="clientAddress" rows="3">P.O. Box 40200
+Mombasa, Kenya</textarea>
+                </label>
+              </section>
+
+              <section class="form-card">
+                <div class="section-heading">
+                  <span>03</span>
+                  <div>
+                    <h2>Line Items</h2>
+                    <p>Add services, product rows, or utility charges.</p>
+                  </div>
+                </div>
+                <div class="line-items" id="lineItems"></div>
+                <button class="ghost-action" id="addLineItem" type="button">Add Line Item</button>
+              </section>
+
+              <section class="form-card">
+                <div class="section-heading">
+                  <span>04</span>
+                  <div>
+                    <h2>Totals & Notes</h2>
+                    <p>Configure tax, discount, terms, and footer text.</p>
+                  </div>
+                </div>
+                <div class="field-grid two">
+                  <label>
+                    Tax Rate (%)
+                    <input id="taxRate" type="number" value="16" min="0" step="0.01" />
+                  </label>
+                  <label>
+                    Discount
+                    <input id="discount" type="number" value="0" min="0" step="0.01" />
+                  </label>
+                  <label>
+                    Payment Terms
+                    <input id="paymentTerms" type="text" value="Payment due within 14 days." />
+                  </label>
+                  <label>
+                    Status Label
+                    <input id="statusLabel" type="text" value="Pending" />
+                  </label>
+                </div>
+                <label>
+                  Notes
+                  <textarea id="notes" rows="4">Thank you for your business. Please include the document number when paying.</textarea>
+                </label>
+              </section>
+            </div>
+
+            <div class="advanced-view hidden" data-view="advanced">
+              <section class="form-card editor-card">
+                <div class="section-heading">
+                  <span>HTML</span>
+                  <div>
+                    <h2>Live Body HTML</h2>
+                    <p>Edit the printable document body. Use tokens like {{companyName}} and {{total}}.</p>
+                  </div>
+                </div>
+                <textarea id="htmlEditor" spellcheck="false"></textarea>
+              </section>
+
+              <section class="form-card editor-card">
+                <div class="section-heading">
+                  <span>CSS</span>
+                  <div>
+                    <h2>Live CSS</h2>
+                    <p>Change the document styling before downloading the PDF.</p>
+                  </div>
+                </div>
+                <textarea id="cssEditor" spellcheck="false"></textarea>
+              </section>
+
+              <section class="form-card token-card">
+                <h2>Available Tokens</h2>
+                <div id="tokenList"></div>
+              </section>
+            </div>
+          </form>
+
+          <section class="preview-panel" aria-labelledby="preview-title">
+            <div class="preview-toolbar">
+              <div>
+                <p class="eyebrow">Preview</p>
+                <h2 id="preview-title">Printable Document</h2>
+              </div>
+              <div class="preview-badges">
+                <span id="previewType">Invoice</span>
+                <span>A4 PDF</span>
+              </div>
+            </div>
+            <div class="paper-wrap">
+              <article id="pdfDocument" class="pdf-document" aria-live="polite"></article>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
