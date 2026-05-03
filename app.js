@@ -367,7 +367,13 @@ function escapeHtml(value) {
 
 const UNSAFE_URL_SCHEMES = ["javascript:", "data:", "vbscript:"];
 
-function sanitizeHtml(html) {
+/**
+ * Parses the given HTML string, strips unsafe elements and attributes,
+ * and returns the result as a DocumentFragment adopted into the provided
+ * target document. Using a fragment (instead of returning innerHTML) avoids
+ * propagating the DOMParser taint into a subsequent innerHTML assignment.
+ */
+function sanitizeHtml(html, targetDocument = document) {
   const parser = new DOMParser();
   const doc = parser.parseFromString(html, "text/html");
   doc.querySelectorAll("script, iframe, object, embed").forEach((node) => node.remove());
@@ -380,7 +386,9 @@ function sanitizeHtml(html) {
       }
     });
   });
-  return doc.body.innerHTML;
+  const fragment = targetDocument.createDocumentFragment();
+  [...doc.body.childNodes].forEach((node) => fragment.appendChild(targetDocument.adoptNode(node)));
+  return fragment;
 }
 
 function todayOffset(days) {
@@ -469,7 +477,6 @@ function renderPreview() {
   const html = renderTemplate(state.customHtml || defaultHtml, tokens);
   const css = renderTemplate(state.customCss || defaultCss, tokens);
   const container = byId("pdfDocument");
-  const sanitizedHtml = sanitizeHtml(html);
 
   // Build the document using separate DOM nodes to avoid XSS from raw innerHTML assignment
   container.innerHTML = "";
@@ -478,7 +485,7 @@ function renderPreview() {
   container.appendChild(styleEl);
 
   const contentWrapper = document.createElement("div");
-  contentWrapper.innerHTML = sanitizedHtml;
+  contentWrapper.appendChild(sanitizeHtml(html));
   container.appendChild(contentWrapper);
 
   const title = byId("documentTitle").value || "Document";
