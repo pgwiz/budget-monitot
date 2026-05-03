@@ -1,0 +1,18 @@
+/* Blue Midnight Theme */
+:root,
+[data-theme="default"] {
+    --theme-bg-base: #0a0a0f;
+    --theme-bg-glass: rgba(255, 255, 255, 0.04);
+    --theme-bg-glass-hover: rgba(255, 255, 255, 0.08);
+    --theme-border-glass: rgba(255, 255, 255, 0.10);
+    --theme-accent-primary: #2563eb;
+    --theme-accent-secondary: #f97316;
+    --theme-accent-danger: #ef4444;
+    --theme-accent-success: #22c55e;
+    --theme-text-primary: #f8fafc;
+    --theme-text-muted: rgba(248, 250, 252, 0.45);
+    --theme-shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --theme-blur-glass: blur(16px);
+    --theme-radius-card: 1rem;
+    --theme-radius-btn: 0.5rem;
+}

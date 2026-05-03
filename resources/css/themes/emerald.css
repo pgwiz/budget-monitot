@@ -1,0 +1,17 @@
+/* Forest Glass Theme */
+[data-theme="emerald"] {
+    --theme-bg-base: #022c22;
+    --theme-bg-glass: rgba(255, 255, 255, 0.04);
+    --theme-bg-glass-hover: rgba(255, 255, 255, 0.08);
+    --theme-border-glass: rgba(255, 255, 255, 0.10);
+    --theme-accent-primary: #059669;
+    --theme-accent-secondary: #f97316;
+    --theme-accent-danger: #ef4444;
+    --theme-accent-success: #34d399;
+    --theme-text-primary: #ecfdf5;
+    --theme-text-muted: rgba(236, 253, 245, 0.45);
+    --theme-shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --theme-blur-glass: blur(16px);
+    --theme-radius-card: 1rem;
+    --theme-radius-btn: 0.5rem;
+}

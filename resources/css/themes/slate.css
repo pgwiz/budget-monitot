@@ -1,0 +1,17 @@
+/* Slate Dusk Theme */
+[data-theme="slate"] {
+    --theme-bg-base: #0f172a;
+    --theme-bg-glass: rgba(255, 255, 255, 0.05);
+    --theme-bg-glass-hover: rgba(255, 255, 255, 0.09);
+    --theme-border-glass: rgba(255, 255, 255, 0.12);
+    --theme-accent-primary: #6366f1;
+    --theme-accent-secondary: #f59e0b;
+    --theme-accent-danger: #ef4444;
+    --theme-accent-success: #22c55e;
+    --theme-text-primary: #e2e8f0;
+    --theme-text-muted: rgba(226, 232, 240, 0.45);
+    --theme-shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.6);
+    --theme-blur-glass: blur(16px);
+    --theme-radius-card: 1rem;
+    --theme-radius-btn: 0.5rem;
+}
